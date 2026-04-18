@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FixIt Ludhiana — Home Services & Repair</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<canvas id="particleCanvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#"><span class="logo-bolt">⚡</span>Fix<em>It</em> <small>Ludhiana</small></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#providers">Providers</a>
+      <a href="#how">Process</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openListingModal()">List Business</button>
+      <button class="btn-neon" onclick="openBookingModal()">Book Now</button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#providers" onclick="closeMobileMenu()">Providers</a>
+    <a href="#how" onclick="closeMobileMenu()">Process</a>
+    <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+    <button class="btn-neon w-full" onclick="openBookingModal();closeMobileMenu()">Book a Service</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-orbs">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="orb o4"></div>
+  </div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="pulse-dot"></span> 500+ Verified Pros · Ludhiana</div>
+      <h1 class="hero-title">
+        Your home.<br/>
+        <span class="g-text">Fixed fast.</span><br/>
+        <span class="hero-guarantee">Guaranteed.</span>
+      </h1>
+      <p class="hero-desc">Trusted electricians, plumbers, carpenters &amp; more — all verified, insured, and just a tap away. Serving every corner of Ludhiana, 7 days a week.</p>
+      <div class="hero-search">
+        <div class="search-box">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="heroSearch" placeholder="Search service or area…" oninput="liveSearch()" onkeydown="if(event.key==='Enter')doSearch()"/>
+          <button class="search-btn" onclick="doSearch()">Search</button>
+        </div>
+        <div class="quick-tags">
+          <span>Quick:</span>
+          <button onclick="quickSearch('Electrician')">⚡ Electrician</button>
+          <button onclick="quickSearch('Plumber')">🔧 Plumber</button>
+          <button onclick="quickSearch('AC Repair')">❄️ AC Repair</button>
+          <button onclick="quickSearch('Carpenter')">🪚 Carpenter</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong>500+</strong><span>Verified Pros</span></div>
+        <div class="hstat-sep"></div>
+        <div class="hstat"><strong>4.9★</strong><span>Avg Rating</span></div>
+        <div class="hstat-sep"></div>
+        <div class="hstat"><strong>12K+</strong><span>Jobs Done</span></div>
+        <div class="hstat-sep"></div>
+        <div class="hstat"><strong>30min</strong><span>Response</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="scene3d" id="scene3d">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="orbit-cards" id="orbitCards"></div>
+        <div class="center-sphere">
+          <div class="sphere-inner">🏠</div>
+          <div class="sphere-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES 3D SECTION -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="s-head">
+      <p class="eyebrow">— What We Fix</p>
+      <h2>Every service. <span class="g-text">One platform.</span></h2>
+      <p class="s-desc">From a dripping tap to a full home renovation — all home service categories in Ludhiana.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- PROVIDERS -->
+<section class="section" id="providers">
+  <div class="container">
+    <div class="s-head">
+      <p class="eyebrow">— Trusted Professionals</p>
+      <h2>Meet the <span class="g-text">experts.</span></h2>
+      <p class="s-desc">Every provider is background-verified, skilled, and reviewed by real Ludhiana customers.</p>
+    </div>
+    <div class="toolbar">
+      <div class="pills" id="filterPills"></div>
+      <div class="provider-search">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="providerSearch" placeholder="Search providers…" oninput="filterProviders()"/>
+      </div>
+    </div>
+    <div class="providers-grid" id="providersGrid"></div>
+    <div class="no-res hidden" id="noResults"><span>🔍</span><p>No providers found. Try a different search.</p></div>
+    <div id="loadMoreWrap" class="lm-wrap"><button class="btn-ghost lm-btn" id="loadMoreBtn" onclick="loadMore()">Load More Providers ↓</button></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="s-head">
+      <p class="eyebrow">— Simple 4-Step Process</p>
+      <h2>Fixed in <span class="g-text">minutes.</span></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card" style="--i:0">
+        <div class="how-num">01</div>
+        <div class="how-icon">🔍</div>
+        <h3>Search</h3>
+        <p>Find any home service instantly. Browse verified local experts, compare profiles and specialisations.</p>
+      </div>
+      <div class="how-card" style="--i:1">
+        <div class="how-num">02</div>
+        <div class="how-icon">📋</div>
+        <h3>Compare</h3>
+        <p>Read real customer reviews, check experience, pricing and availability. Full transparency guaranteed.</p>
+      </div>
+      <div class="how-card" style="--i:2">
+        <div class="how-num">03</div>
+        <div class="how-icon">📞</div>
+        <h3>Book</h3>
+        <p>Call directly or submit a quick booking form. Confirm your slot within 30 minutes, every time.</p>
+      </div>
+      <div class="how-card" style="--i:3">
+        <div class="how-num">04</div>
+        <div class="how-icon">✅</div>
+        <h3>Done!</h3>
+        <p>Your problem is fixed by a trusted local pro. Rate your experience and help the community grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="s-head">
+      <p class="eyebrow">— Customer Stories</p>
+      <h2>Ludhiana <span class="g-text">loves us.</span></h2>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container cta-inner">
+    <div class="cta-text">
+      <h2>Are you a pro in <span class="g-text">Ludhiana?</span></h2>
+      <p>Join 500+ professionals getting daily leads. Free forever. Verified badge included.</p>
+      <div class="cta-perks">
+        <span>✓ Free listing</span>
+        <span>✓ Verified badge</span>
+        <span>✓ Direct leads</span>
+        <span>✓ No commission</span>
+      </div>
+    </div>
+    <button class="btn-neon btn-xl" onclick="openListingModal()">List Your Business Free →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="f-brand">
+      <a class="logo footer-logo" href="#">Fix<em>It</em> <small>Ludhiana</small></a>
+      <p>Connecting Ludhiana homes with trusted local professionals since 2024.</p>
+      <div class="f-social">
+        <a href="#">𝕏</a><a href="#">in</a><a href="#">f</a><a href="#">ig</a>
+      </div>
+    </div>
+    <div class="f-col"><h4>Services</h4><a href="#">Electrical Work</a><a href="#">Plumbing</a><a href="#">Carpentry</a><a href="#">Painting</a><a href="#">AC Repair</a><a href="#">Appliance Repair</a><a href="#">CCTV Security</a><a href="#">Pest Control</a></div>
+    <div class="f-col"><h4>Company</h4><a href="#">About FixIt</a><a href="#">List Business</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Press Kit</a></div>
+    <div class="f-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Contact Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Refund Policy</a></div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2026 FixIt Ludhiana. Built for the city. 🏙️</p>
+    <p>Pure HTML · CSS · JS · Deployed on Vercel</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="mainModal">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
